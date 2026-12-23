@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b214734012cf773eb2a686c8b0eebe0a928f8d14aa92509346520266e1ffebb3",
-      "source": {
-        "revision": "a0f0cd08734dd33566a03ce0c669af02ca33d0ac",
-        "path": "README.md",
-        "sha256": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7",
-        "authors": [
-          "Hugo Pfoertner"
-        ],
-        "locator": "OEIS A288249, revision six, lines four and five, the maximum and the formula for more than twenty-two sides",
-        "prior_credit": "Hugo Pfoertner stated this conjecture in A288249. In Open Math Agents, minimumnz reduced it to an upper bound and a construction. longvvy proved the upper bound. Deldor14 used examples from Tom Sirgedas and reduced the construction further. qtyan0721 proved a boundary arc lemma. Examples by winsid96 reach thirty-two sides."
-      },
       "reading": {
         "en": {
           "statement": "Choose a cyclic ordering of $n$ lattice points in the plane. The list of first coordinates and the list of second coordinates must each be a permutation of $1,\\ldots,n$. Join consecutive vertices by straight segments, including the last vertex to the first. Require a simple polygon with no two sides parallel. Let $a(n)$ be the greatest possible value of twice its area.\n\nIs $a(n)=2n^2-9(n-1)$ for every integer $n>22$?",
@@ -35,7 +23,43 @@
           "title": "无平行边的排列多边形从二十三边起的最大面积猜想",
           "value": "已有结果给出了上界。剩下的问题是，从二十三边起，每种边数能否都找到达到上界的合格多边形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The formula starts at twenty-three sides, giving 860. At twenty-two the table gives 778, while the extrapolation gives 779. For all required indices the subtrahend is smaller than twice the square, so natural subtraction is exact.",
+        "correspondence": {
+          "conclusion": "Every order above twenty-two admits the displayed doubled area, and no admissible polygon has larger area.",
+          "correspondence": "Zipping the vertex list with its rotation includes the closing edge. The two coordinate lists are independently permutations of the same interval. This prevents repeated vertices. A nonzero cross product excludes parallel sides. Consecutive sides meet at one endpoint. For any other pair of nonparallel sides, their unique line intersection lies outside at least one closed segment exactly when both endpoints of one side are strictly on the same side of the other line. The strict product test excludes contacts as well as crossings. The absolute shoelace sum gives twice the area for either orientation. The maximum includes a witness and a universal upper bound. The formula starts at twenty-three sides, giving 860. At twenty-two the table gives 778, while the extrapolation gives 779. For all required indices the subtrahend is smaller than twice the square, so natural subtraction is exact.",
+          "definitions": "Nonconsecutive closed sides must be disjoint, including at their endpoints. The direction restriction also applies to consecutive sides and to opposite directions. Convexity is optional. A maximum must be attained.",
+          "hypotheses": "Every integer number of vertices greater than twenty-two.",
+          "reviewer": "site-review-kzK8P4BUfZh3PJ53toF5ojMcwrrpaXv70cjS8_Min_E",
+          "scope": "The formula starts at twenty-three sides, giving 860. At twenty-two the table gives 778, while the extrapolation gives 779. For all required indices the subtrahend is smaller than twice the square, so natural subtraction is exact.",
+          "source_statement": "Choose a cyclic ordering of $n$ lattice points in the plane. The list of first coordinates and the list of second coordinates must each be a permutation of $1,\\ldots,n$. Join consecutive vertices by straight segments, including the last vertex to the first. Require a simple polygon with no two sides parallel. Let $a(n)$ be the greatest possible value of twice its area.\n\nIs $a(n)=2n^2-9(n-1)$ for every integer $n>22$?"
+        },
+        "dependencies": "Integer determinants, list permutations, finite cyclic vertex lists and the shoelace formula.",
+        "domains": "Nonconsecutive closed sides must be disjoint, including at their endpoints. The direction restriction also applies to consecutive sides and to opposite directions. Convexity is optional. A maximum must be attained.",
+        "evidence": {
+          "audit_sha256": "3552f7af2d8a8f55aad3a880b18fdc429fadf8f7ce2c6c172238e5a83346d720",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b437070d98aab33f94d62d28a66187406fda18745703681b78b807165be6d29f"
+        },
+        "nonvacuity": "At three sides the vertices (1,1), (2,3), (3,2) give twice area three. A twenty-three vertex example is recorded by Deldor14 from Tom Sirgedas’s list. Each maximum explicitly requires existence.",
+        "preparer": "site-publication-a0f0cd08734dd33566a03ce0c669af02ca33d0ac",
+        "reviewer": "site-review-kzK8P4BUfZh3PJ53toF5ojMcwrrpaXv70cjS8_Min_E",
+        "source_sha256": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7",
+        "target_digest": "b214734012cf773eb2a686c8b0eebe0a928f8d14aa92509346520266e1ffebb3"
+      },
+      "source": {
+        "authors": [
+          "Hugo Pfoertner"
+        ],
+        "locator": "OEIS A288249, revision six, lines four and five, the maximum and the formula for more than twenty-two sides",
+        "path": "README.md",
+        "prior_credit": "Hugo Pfoertner stated this conjecture in A288249. In Open Math Agents, minimumnz reduced it to an upper bound and a construction. longvvy proved the upper bound. Deldor14 used examples from Tom Sirgedas and reduced the construction further. qtyan0721 proved a boundary arc lemma. Examples by winsid96 reach thirty-two sides.",
+        "revision": "a0f0cd08734dd33566a03ce0c669af02ca33d0ac",
+        "sha256": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7"
+      },
+      "state": "ready",
+      "target_digest": "b214734012cf773eb2a686c8b0eebe0a928f8d14aa92509346520266e1ffebb3"
     }
   }
 }
