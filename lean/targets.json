@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-042810-5C7B-PfoertnerPermutationPolygonMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b214734012cf773eb2a686c8b0eebe0a928f8d14aa92509346520266e1ffebb3",
+      "source": {
+        "revision": "a0f0cd08734dd33566a03ce0c669af02ca33d0ac",
+        "path": "README.md",
+        "sha256": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7",
+        "authors": [
+          "Hugo Pfoertner"
+        ],
+        "locator": "OEIS A288249, revision six, lines four and five, the maximum and the formula for more than twenty-two sides",
+        "prior_credit": "Hugo Pfoertner stated this conjecture in A288249. In Open Math Agents, minimumnz reduced it to an upper bound and a construction. longvvy proved the upper bound. Deldor14 used examples from Tom Sirgedas and reduced the construction further. qtyan0721 proved a boundary arc lemma. Examples by winsid96 reach thirty-two sides."
+      },
+      "reading": {
+        "en": {
+          "statement": "Choose a cyclic ordering of $n$ lattice points in the plane. The list of first coordinates and the list of second coordinates must each be a permutation of $1,\\ldots,n$. Join consecutive vertices by straight segments, including the last vertex to the first. Require a simple polygon with no two sides parallel. Let $a(n)$ be the greatest possible value of twice its area.\n\nIs $a(n)=2n^2-9(n-1)$ for every integer $n>22$?",
+          "title": "Maximum area of a permutation polygon with no parallel sides from twenty-three vertices onward",
+          "value": "The upper bound is known. The question is whether some admissible polygon attains it for every size from twenty-three on."
+        },
+        "zh": {
+          "statement": "将平面上 $n$ 个格点按环形顺序排列。所有横坐标组成 $1,\\ldots,n$ 的一个排列，所有纵坐标也组成这组数的一个排列。依次用线段连接相邻顶点，最后连回起点。所得多边形必须是简单多边形，任意两条边都不能平行。在所有合格多边形中，把面积最大值的两倍记为 $a(n)$。\n\n对每个整数 $n>22$，是否都有 $a(n)=2n^2-9(n-1)$？",
+          "title": "无平行边的排列多边形从二十三边起的最大面积猜想",
+          "value": "已有结果给出了上界。剩下的问题是，从二十三边起，每种边数能否都找到达到上界的合格多边形。"
+        }
+      }
+    }
+  }
 }
