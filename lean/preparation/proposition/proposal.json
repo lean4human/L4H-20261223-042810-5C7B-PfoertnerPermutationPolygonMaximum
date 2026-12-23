@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n-sided lattice polygon",
+      "id": "loop",
+      "lean_fragment": "v.zip (v.rotate 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-sided",
+      "id": "sides",
+      "lean_fragment": "v.length = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integers 1 ... n",
+      "id": "coord",
+      "lean_fragment": "(List.range n).map (fun i => (i : ℤ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x and y are both independent permutations",
+      "id": "x",
+      "lean_fragment": "(v.map Prod.fst).Perm coords",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x and y are both independent permutations",
+      "id": "y",
+      "lean_fragment": "(v.map Prod.snd).Perm coords",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "none of its edges are mutually parallel",
+      "id": "slope",
+      "lean_fragment": "areaCross e.1 e.2 f.1 f.2 ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "none of its edges",
+      "id": "pairs",
+      "lean_fragment": "(areaLoop v).Pairwise areaCompatible",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "simple n-sided lattice polygon",
+      "id": "simple",
+      "lean_fragment": "e.2 = f.1 ∨ f.2 = e.1 ∨ areaSameSide e f ∨ areaSameSide f e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "simple",
+      "id": "strict",
+      "lean_fragment": "0 < areaCross e.1 e.2 e.1 f.1 * areaCross e.1 e.2 e.1 f.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2 * largest possible area",
+      "id": "area",
+      "lean_fragment": "e.1.1 * e.2.2 - e.2.1 * e.1.2)).sum.natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "largest possible area",
+      "id": "realized",
+      "lean_fragment": "∃ v, areaAllowed n v ∧ areaDouble v = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "largest possible area",
+      "id": "greatest",
+      "lean_fragment": "∀ w, areaAllowed n w → areaDouble w ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all n>22",
+      "id": "threshold",
+      "lean_fragment": "∀ n : ℕ, 22 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 2*n^2 - 9*(n-1)",
+      "id": "formula",
+      "lean_fragment": "areaMaximum n (2 * n ^ 2 - 9 * (n - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a0f0cd08734dd33566a03ce0c669af02ca33d0ac",
+  "reading": {
+    "en": {
+      "contribution": "The upper bound is known. The question is whether some admissible polygon attains it for every size from twenty-three on.",
+      "credit": "Hugo Pfoertner stated this conjecture in A288249. In Open Math Agents, minimumnz reduced it to an upper bound and a construction. longvvy proved the upper bound. Deldor14 used examples from Tom Sirgedas and reduced the construction further. qtyan0721 proved a boundary arc lemma. Examples by winsid96 reach thirty-two sides.",
+      "motivation": "How close can a polygon come to filling the square if every row and every column contains exactly one vertex?",
+      "statement": "Choose a cyclic ordering of $n$ lattice points in the plane. The list of first coordinates and the list of second coordinates must each be a permutation of $1,\\ldots,n$. Join consecutive vertices by straight segments, including the last vertex to the first. Require a simple polygon with no two sides parallel. Let $a(n)$ be the greatest possible value of twice its area.\n\nIs $a(n)=2n^2-9(n-1)$ for every integer $n>22$?",
+      "title": "Maximum area of a permutation polygon with no parallel sides from twenty-three vertices onward"
+    },
+    "zh": {
+      "contribution": "已有结果给出了上界。剩下的问题是，从二十三边起，每种边数能否都找到达到上界的合格多边形。",
+      "credit": "Hugo Pfoertner 在 A288249 提出猜想。在 Open Math Agents 中，minimumnz 将它分成上界和构造两部分，longvvy 证明了上界。Deldor14 采用 Tom Sirgedas 的实例进一步归约构造问题，qtyan0721 证明了边界弧引理。winsid96 的实例延伸至三十二边。",
+      "motivation": "每行每列恰有一个顶点，多边形最多能占据正方形里的多大面积？",
+      "statement": "将平面上 $n$ 个格点按环形顺序排列。所有横坐标组成 $1,\\ldots,n$ 的一个排列，所有纵坐标也组成这组数的一个排列。依次用线段连接相邻顶点，最后连回起点。所得多边形必须是简单多边形，任意两条边都不能平行。在所有合格多边形中，把面积最大值的两倍记为 $a(n)$。\n\n对每个整数 $n>22$，是否都有 $a(n)=2n^2-9(n-1)$？",
+      "title": "无平行边的排列多边形从二十三边起的最大面积猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-042810-5C7B-PfoertnerPermutationPolygonMaximum",
+  "review_scope": {
+    "boundary_cases": "The formula starts at twenty-three sides, giving 860. At twenty-two the table gives 778, while the extrapolation gives 779. For all required indices the subtrahend is smaller than twice the square, so natural subtraction is exact.",
+    "correspondence": {
+      "conclusion": "Every order above twenty-two admits the displayed doubled area, and no admissible polygon has larger area.",
+      "correspondence": "Zipping the vertex list with its rotation includes the closing edge. The two coordinate lists are independently permutations of the same interval. This prevents repeated vertices. A nonzero cross product excludes parallel sides. Consecutive sides meet at one endpoint. For any other pair of nonparallel sides, their unique line intersection lies outside at least one closed segment exactly when both endpoints of one side are strictly on the same side of the other line. The strict product test excludes contacts as well as crossings. The absolute shoelace sum gives twice the area for either orientation. The maximum includes a witness and a universal upper bound. The formula starts at twenty-three sides, giving 860. At twenty-two the table gives 778, while the extrapolation gives 779. For all required indices the subtrahend is smaller than twice the square, so natural subtraction is exact.",
+      "definitions": "Nonconsecutive closed sides must be disjoint, including at their endpoints. The direction restriction also applies to consecutive sides and to opposite directions. Convexity is optional. A maximum must be attained.",
+      "hypotheses": "Every integer number of vertices greater than twenty-two.",
+      "reviewer": "site-review-kzK8P4BUfZh3PJ53toF5ojMcwrrpaXv70cjS8_Min_E",
+      "scope": "The formula starts at twenty-three sides, giving 860. At twenty-two the table gives 778, while the extrapolation gives 779. For all required indices the subtrahend is smaller than twice the square, so natural subtraction is exact.",
+      "source_statement": "Choose a cyclic ordering of $n$ lattice points in the plane. The list of first coordinates and the list of second coordinates must each be a permutation of $1,\\ldots,n$. Join consecutive vertices by straight segments, including the last vertex to the first. Require a simple polygon with no two sides parallel. Let $a(n)$ be the greatest possible value of twice its area.\n\nIs $a(n)=2n^2-9(n-1)$ for every integer $n>22$?"
+    },
+    "dependencies": "Integer determinants, list permutations, finite cyclic vertex lists and the shoelace formula.",
+    "domains": "Nonconsecutive closed sides must be disjoint, including at their endpoints. The direction restriction also applies to consecutive sides and to opposite directions. Convexity is optional. A maximum must be attained.",
+    "nonvacuity": "At three sides the vertices (1,1), (2,3), (3,2) give twice area three. A twenty-three vertex example is recorded by Deldor14 from Tom Sirgedas’s list. Each maximum explicitly requires existence.",
+    "preparer": "site-publication-a0f0cd08734dd33566a03ce0c669af02ca33d0ac",
+    "reviewer": "site-review-kzK8P4BUfZh3PJ53toF5ojMcwrrpaXv70cjS8_Min_E",
+    "source_sha256": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7",
+    "target_digest": "b214734012cf773eb2a686c8b0eebe0a928f8d14aa92509346520266e1ffebb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hugo Pfoertner"
+    ],
+    "locator": "OEIS A288249, revision six, lines four and five, the maximum and the formula for more than twenty-two sides",
+    "path": "README.md",
+    "prior_credit": "Hugo Pfoertner stated this conjecture in A288249. In Open Math Agents, minimumnz reduced it to an upper bound and a construction. longvvy proved the upper bound. Deldor14 used examples from Tom Sirgedas and reduced the construction further. qtyan0721 proved a boundary arc lemma. Examples by winsid96 reach thirty-two sides.",
+    "revision": "a0f0cd08734dd33566a03ce0c669af02ca33d0ac",
+    "sha256": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7"
+  },
+  "source_digest": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7",
+  "sources": {
+    "README.md": {
+      "sha256": "1b795e53b1e62cae5fb5d173973bb13a3b2d54828585a1786b4e7eba459990c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Rotate\nimport Mathlib.Data.Int.Basic\n\nabbrev areaVertex := ℤ × ℤ\nabbrev areaSide := areaVertex × areaVertex\n\ndef areaLoop (v : List areaVertex) : List areaSide := v.zip (v.rotate 1)\n\ndef areaCross (a b c d : areaVertex) : ℤ :=\n  (b.1 - a.1) * (d.2 - c.2) - (b.2 - a.2) * (d.1 - c.1)\n\ndef areaSameSide (e f : areaSide) : Prop :=\n  0 < areaCross e.1 e.2 e.1 f.1 * areaCross e.1 e.2 e.1 f.2\n\ndef areaCompatible (e f : areaSide) : Prop :=\n  areaCross e.1 e.2 f.1 f.2 ≠ 0 ∧\n    (e.2 = f.1 ∨ f.2 = e.1 ∨ areaSameSide e f ∨ areaSameSide f e)\n\ndef areaAllowed (n : ℕ) (v : List areaVertex) : Prop :=\n  let coords := (List.range n).map (fun i => (i : ℤ) + 1)\n  v.length = n ∧ (v.map Prod.fst).Perm coords ∧ (v.map Prod.snd).Perm coords ∧\n    (areaLoop v).Pairwise areaCompatible\n\ndef areaDouble (v : List areaVertex) : ℕ :=\n  ((areaLoop v).map (fun e : areaSide => e.1.1 * e.2.2 - e.2.1 * e.1.2)).sum.natAbs\n\ndef areaMaximum (n m : ℕ) : Prop :=\n  (∃ v, areaAllowed n v ∧ areaDouble v = m) ∧\n  ∀ w, areaAllowed n w → areaDouble w ≤ m\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 22 < n → areaMaximum n (2 * n ^ 2 - 9 * (n - 1))\n",
+    "state": "preparing",
+    "target_digest": "b214734012cf773eb2a686c8b0eebe0a928f8d14aa92509346520266e1ffebb3"
+  },
+  "target_id": "proposition"
+}
